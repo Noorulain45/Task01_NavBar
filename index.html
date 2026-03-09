@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Epic Games Store</title>
+  <!-- icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito Sans', 'sans-serif'],
+            poppins: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#121212] font-sans">
+
+  <!-- TOP NAV BAR -->
+  <div class="bg-[#313131] border-b border-[#2a2a2a]">
+    <div class="w-full px-4 flex items-stretch justify-between h-12">
+
+      <!-- LEFT: Logo + Nav Links -->
+      <div class="flex items-center gap-5 flex-shrink-0">
+        <a href="#" class="flex-shrink-0">
+            <img src="./Assets/logo.png" alt="logo">
+        </a>
+        <nav class="hidden md:flex items-stretch gap-5">
+          <a href="#" class="relative flex items-center text-white text-[11px] font-bold tracking-widest uppercase cursor-pointer transition-colors duration-150 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#1c7ee8] after:scale-x-100">Store</a>
+          <a href="#" class="relative flex items-center text-[#AAAAAA] hover:text-white text-[11px] font-bold tracking-widest uppercase cursor-pointer transition-colors duration-150 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#1c7ee8] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 after:origin-left">FAQ</a>
+          <a href="#" class="relative flex items-center text-[#AAAAAA] hover:text-white text-[11px] font-bold tracking-widest uppercase cursor-pointer transition-colors duration-150 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#1c7ee8] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 after:origin-left">Help</a>
+          <a href="#" class="relative flex items-center text-[#aaa] hover:text-white text-[11px] font-bold tracking-widest uppercase cursor-pointer transition-colors duration-150 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#1c7ee8] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 after:origin-left">Unreal Engine</a>
+        </nav>
+      </div>
+
+      <!-- RIGHT -->
+      <ul class="hidden md:flex items-stretch h-full m-0 p-0 list-none mr-1">
+        <li class="flex items-center px-3 text-gray-400 hover:text-white transition-colors cursor-pointer">
+          <img src="./Assets/search-icon.png" alt="search">
+        </li>
+        <li class="flex items-center gap-1.5 px-4 text-[#ccc] hover:text-white text-[11px] font-bold tracking-widest uppercase cursor-pointer transition-colors duration-150 whitespace-nowrap">
+          <img src="./Assets/sigin icon.png" alt="signin">
+          <span>Sign In</span>
+        </li>
+        <li class="flex items-center bg-[#1c7ee8] hover:bg-[#1a6fd1] transition-colors duration-200 cursor-pointer px-7">
+          <a href="#" class="text-white text-[12px] font-extrabold tracking-widest uppercase whitespace-nowrap font-poppins">Download</a>
+        </li>
+      </ul>
+
+      <!-- Hamburger -->
+      <button id="menuToggle" class="md:hidden text-gray-400 hover:text-white text-lg transition-colors px-2" aria-label="Toggle menu">
+        <i id="menuIcon" class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+<!-- SUB NAV BAR -->
+  <div class="bg-[#121212]">
+    <div class="max-w-screen-xl mx-auto px-4 pl-10 flex items-center gap-5 h-11 mt-2">
+      <div class="flex items-center gap-2 px-3 py-1.5 w-44 md:w-56 bg-[#2a2a2a] border border-[#3a3a3a] rounded-full focus-within:border-[#0074e4] transition-colors duration-200">
+        <i class="fas fa-search text-gray-500 text-xs flex-shrink-0"></i>
+        <input type="text" placeholder="Search Store" class="bg-transparent outline-none text-[#ccc] text-[13px] w-full placeholder-[#666]"/>
+      </div>
+      <div class="flex items-center gap-5">
+        <button onclick="setTab(this, 'Discover')" class="tab-btn text-white text-[13px] font-semibold tracking-wide cursor-pointer transition-colors duration-150 py-1 bg-transparent border-none">Discover</button>
+        <button onclick="setTab(this, 'Browse')" class="tab-btn text-[#999] hover:text-white text-[13px] font-semibold tracking-wide cursor-pointer transition-colors duration-150 py-1 bg-transparent border-none">Browse</button>
+        <button onclick="setTab(this, 'Next')" class="tab-btn text-[#999] hover:text-white text-[13px] font-semibold tracking-wide cursor-pointer transition-colors duration-150 py-1 bg-transparent border-none">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" class="hidden bg-[#1a1a1a] border-t border-[#2a2a2a] md:hidden transition-all duration-200">
+    <div class="px-4 py-3 flex flex-col gap-3">
+      <a href="#" class="text-[#aaa] hover:text-white text-[11px] font-bold tracking-widest uppercase py-2 border-b border-[#2a2a2a] transition-colors">Store</a>
+      <a href="#" class="text-[#aaa] hover:text-white text-[11px] font-bold tracking-widest uppercase py-2 border-b border-[#2a2a2a] transition-colors">FAQ</a>
+      <a href="#" class="text-[#aaa] hover:text-white text-[11px] font-bold tracking-widest uppercase py-2 border-b border-[#2a2a2a] transition-colors">Help</a>
+      <a href="#" class="text-[#aaa] hover:text-white text-[11px] font-bold tracking-widest uppercase py-2 border-b border-[#2a2a2a] transition-colors">Unreal Engine</a>
+      <div class="flex items-center gap-3 pt-2">
+        <button class="inline-flex items-center gap-1.5 text-[#ccc] hover:text-white text-[11px] font-bold tracking-widest uppercase cursor-pointer transition-colors bg-transparent border-none whitespace-nowrap">
+          <i class="fas fa-user text-xs"></i>
+          <span>Sign In</span>
+        </button>
+        <button class="bg-[#1c7ee8] hover:bg-[#1a6fd1] text-white text-[11px] font-extrabold tracking-widest uppercase px-4 py-2 cursor-pointer border-none transition-colors duration-200 whitespace-nowrap font-poppins">Download</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page content placeholder -->
+  <div class="max-w-screen-xl mx-auto px-4 py-16 text-center">
+    <p class="text-gray-600 text-sm">— Page content goes here —</p>
+  </div>
+
+  <script src="./script.js"></script>
+
+</body>
+</html>
